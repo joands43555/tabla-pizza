@@ -479,6 +479,73 @@
     background: var(--pink); color:#fff; box-shadow: 0 3px 0 var(--ink);
   }
   .ticker-voucher:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+  /* --- estadísticas --- */
+  .stats-btn{
+    display:block; width:100%; margin: 14px 0 4px;
+    border: 3px solid var(--ink); border-radius: 12px; padding: 11px 8px;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+    background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--ink);
+  }
+  .stats-btn:active{ transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .stats-overlay{
+    position:fixed; inset:0; z-index:70; background: var(--bg);
+    overflow-y:auto; -webkit-overflow-scrolling: touch;
+  }
+  .stats-overlay.hidden{ display:none; }
+  .stats-panel{ max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+  .stats-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; }
+  .stats-head h2{ margin:0; font-family:'Baloo 2', sans-serif; font-size:24px; color: var(--pink-dark); }
+  .stats-close{
+    border:2px solid var(--ink); background: var(--surface); border-radius: 999px;
+    width:38px; height:38px; font-size:16px; font-weight:800; cursor:pointer;
+  }
+  .seg{ display:flex; gap:6px; margin-bottom: 10px; }
+  .seg button{
+    flex:1; border:2px solid var(--ink); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 8px 4px; cursor:pointer;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:13px;
+  }
+  .seg button.on{ background: var(--pink); color:#fff; }
+  .stats-nav{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin: 6px 0 14px;
+  }
+  .stats-nav button{
+    border:2px solid var(--ink); background: var(--surface); border-radius: 12px;
+    width:44px; height:40px; font-size:16px; cursor:pointer;
+  }
+  .stats-nav button:disabled{ opacity:.35; cursor:default; }
+  .stats-label{ flex:1; text-align:center; font-family:'Baloo 2', sans-serif; font-weight:800; font-size:16px; line-height:1.15; }
+  .st-cards{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; margin-bottom: 12px; }
+  .st-card{
+    background: var(--surface); border:2.5px solid var(--ink); border-radius: 12px; padding: 9px 8px;
+  }
+  .st-card .k{ font-size:10.5px; font-weight:800; text-transform:uppercase; color: var(--muted); }
+  .st-card .v{ font-family:'Space Mono', monospace; font-weight:700; font-size:13px; margin-top:3px; word-break:break-word; }
+  .st-card.in .v{ color: var(--ingreso); }
+  .st-card.out .v{ color: var(--retiro); }
+  .st-list{ background: var(--surface); border:2.5px solid var(--ink); border-radius: 14px; padding: 4px 14px; margin-bottom: 14px; }
+  .st-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding: 10px 0; border-bottom:1.5px dashed var(--pink-soft); }
+  .st-row:last-child{ border-bottom:none; }
+  .st-row .t{ font-weight:800; font-size:13px; }
+  .st-row .t small{ display:block; font-weight:700; font-size:12px; color: var(--muted); margin-top:1px; }
+  .st-row .a{ font-family:'Space Mono', monospace; font-weight:700; font-size:13px; text-align:right; white-space:nowrap; }
+  .st-row .a.up{ color: var(--ingreso); }
+  .st-row .a.down{ color: var(--retiro); }
+  .st-title{ font-family:'Baloo 2', sans-serif; font-weight:800; font-size:14px; text-transform:uppercase; color: var(--muted); margin: 14px 2px 8px; }
+  .st-chart{
+    display:flex; align-items:flex-end; gap:3px; height: 150px;
+    background: var(--surface); border:2.5px solid var(--ink); border-radius: 14px; padding: 12px 10px 6px;
+  }
+  .st-bar{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+  .st-bar .b{ width:100%; background: var(--pink-soft); border:1.5px solid var(--pink); border-radius: 4px 4px 0 0; min-height:0; }
+  .st-bar.max .b{ background: var(--ingreso); border-color: var(--ingreso); }
+  .st-bar.min .b{ background: var(--retiro); border-color: var(--retiro); }
+  .st-bar .l{ font-size:9px; font-weight:800; color: var(--muted); margin-top:3px; height:11px; white-space:nowrap; }
+  .st-legend{ display:flex; gap:14px; font-size:11px; font-weight:800; color: var(--muted); margin: 6px 2px 0; }
+  .st-legend i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .st-empty{ text-align:center; color: var(--muted); font-weight:700; padding: 26px 8px; }
 </style>
 </head>
 <body>
@@ -527,6 +594,8 @@
     <button class="btn retiro" id="openRetiro">− Retiro</button>
   </div>
 
+  <button class="stats-btn" id="openStats">📊 Estadísticas y desglose</button>
+
   <div class="section-label">Resumen mensual</div>
   <div id="monthlyList"></div>
 
@@ -549,6 +618,31 @@
       <button class="sheet-cancel" id="cancelBtn">Cancelar</button>
       <button id="confirmBtn">Guardar</button>
     </div>
+  </div>
+</div>
+
+<div class="stats-overlay hidden" id="statsOverlay">
+  <div class="stats-panel">
+    <div class="stats-head">
+      <h2>📊 Estadísticas</h2>
+      <button class="stats-close" id="statsClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="seg" id="statsScope">
+      <button data-scope="caja" class="on">Esta caja</button>
+      <button data-scope="all">Todas las cajas</button>
+    </div>
+    <div class="seg" id="statsPeriod">
+      <button data-p="week" class="on">Semana</button>
+      <button data-p="quincena">Quincena</button>
+      <button data-p="month">Mes</button>
+      <button data-p="year">Año</button>
+    </div>
+    <div class="stats-nav">
+      <button id="statsPrev" aria-label="Anterior">◀</button>
+      <div class="stats-label" id="statsLabel"></div>
+      <button id="statsNext" aria-label="Siguiente">▶</button>
+    </div>
+    <div id="statsBody"></div>
   </div>
 </div>
 
@@ -1091,6 +1185,7 @@
     // ---- total combinado de todas las cajas (siempre activo, sin importar la pestaña) ----
     const registerNets = {};
     const registerStats = {};   // por caja: { in, out } (para el voucher del saldo)
+    const registerMovs = {};    // por caja: [{ tipo, monto, fecha }] (para las estadísticas)
     summaryProvider = function () {
       if (!REGISTERS.every(r => registerStats[r.id])) return null;
       const cajas = REGISTERS.map(r => ({
@@ -1113,7 +1208,7 @@
       Object.keys(totalUnsubs).forEach(id => {
         if (!ids.includes(id)) {
           totalUnsubs[id](); delete totalUnsubs[id];
-          delete registerNets[id]; delete registerStats[id];
+          delete registerNets[id]; delete registerStats[id]; delete registerMovs[id];
         }
       });
       ids.forEach(id => {
@@ -1121,18 +1216,211 @@
         const q = query(collection(db, 'negocios', id, 'movimientos'));
         totalUnsubs[id] = onSnapshot(q, (snap) => {
           let net = 0, tin = 0, tout = 0;
+          const arr = [];
           snap.forEach(d => {
             const m = d.data();
             net += m.tipo === 'ingreso' ? m.monto : -m.monto;
             if (m.tipo === 'ingreso') tin += m.monto; else tout += m.monto;
+            arr.push({ tipo: m.tipo, monto: m.monto, fecha: m.creadoEn?.toDate ? m.creadoEn.toDate() : new Date() });
           });
           registerNets[id] = net;
           registerStats[id] = { in: tin, out: tout };
+          registerMovs[id] = arr;
           updateGrandTotal();
+          if (statsOpen) renderStats();
         });
       });
       updateGrandTotal();
     }
+
+    // ======================================================
+    // Estadísticas y desglose (semana, quincena, mes, año)
+    // ======================================================
+    let statsOpen = false;
+    const statsState = { scope: 'caja', period: 'week', offset: 0 };
+    const statsOverlay = document.getElementById('statsOverlay');
+    const statsBody = document.getElementById('statsBody');
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const dayKey = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+    // Devuelve { start, end (inclusive, a las 00:00), label } del período pedido.
+    function periodRange(type, offset, now) {
+      const today = startOfDay(now);
+      let start, end, label;
+      if (type === 'week') {
+        const dow = (today.getDay() + 6) % 7;                 // lunes = 0
+        start = addDays(today, -dow + offset * 7);
+        end = addDays(start, 6);
+        const sameMonth = start.getMonth() === end.getMonth();
+        label = start.getDate() + (sameMonth ? '' : ' ' + MESES[start.getMonth()].slice(0, 3)) + ' – ' +
+                end.getDate() + ' ' + MESES[end.getMonth()].slice(0, 3) + ' ' + end.getFullYear();
+      } else if (type === 'quincena') {
+        const base = today.getFullYear() * 24 + today.getMonth() * 2 + (today.getDate() <= 15 ? 0 : 1) + offset;
+        const y = Math.floor(base / 24), r = base % 24, mo = Math.floor(r / 2), half = r % 2;
+        start = new Date(y, mo, half === 0 ? 1 : 16);
+        end = half === 0 ? new Date(y, mo, 15) : new Date(y, mo + 1, 0);
+        label = (half === 0 ? '1ª' : '2ª') + ' quincena de ' + MESES[mo] + ' ' + y + '\n(' + start.getDate() + ' al ' + end.getDate() + ')';
+      } else if (type === 'month') {
+        const y = today.getFullYear(), mo = today.getMonth() + offset;
+        start = new Date(y, mo, 1);
+        end = new Date(y, mo + 1, 0);
+        label = cap(MESES[start.getMonth()]) + ' ' + start.getFullYear();
+      } else {
+        const y = today.getFullYear() + offset;
+        start = new Date(y, 0, 1);
+        end = new Date(y, 11, 31);
+        label = String(y);
+      }
+      return { start, end, label };
+    }
+
+    function sumRange(movs, start, end) {
+      const lo = start.getTime(), hi = addDays(end, 1).getTime();
+      let tin = 0, tout = 0;
+      const days = {};
+      movs.forEach(m => {
+        const t = m.fecha.getTime();
+        if (t < lo || t >= hi) return;
+        const k = dayKey(m.fecha);
+        const d = days[k] || (days[k] = { date: startOfDay(m.fecha), in: 0, out: 0 });
+        if (m.tipo === 'ingreso') { d.in += m.monto; tin += m.monto; } else { d.out += m.monto; tout += m.monto; }
+      });
+      return { tin, tout, days };
+    }
+
+    function statsMovs() {
+      if (statsState.scope === 'all') {
+        return REGISTERS.flatMap(r => registerMovs[r.id] || []);
+      }
+      return registerMovs[currentRegisterId] || [];
+    }
+
+    function renderStats() {
+      const now = new Date();
+      const movs = statsMovs();
+      const { type, offset } = { type: statsState.period, offset: statsState.offset };
+      const pr = periodRange(type, offset, now);
+      document.getElementById('statsLabel').innerHTML = esc(pr.label).replace('\n', '<br><span style="font-size:12px;color:var(--muted)">') + (pr.label.includes('\n') ? '</span>' : '');
+
+      // límites de navegación
+      const earliest = movs.length ? startOfDay(new Date(Math.min.apply(null, movs.map(m => m.fecha.getTime())))) : null;
+      document.getElementById('statsPrev').disabled = !earliest || pr.start.getTime() <= earliest.getTime();
+      document.getElementById('statsNext').disabled = offset >= 0;
+
+      const cur = sumRange(movs, pr.start, pr.end);
+      const dayList = Object.values(cur.days).filter(d => d.in > 0);
+      const prevR = periodRange(type, offset - 1, now);
+      const prev = sumRange(movs, prevR.start, prevR.end);
+
+      let html = '';
+      html += `<div class="st-cards">
+        <div class="st-card in"><div class="k">Ingresado</div><div class="v">${fmt(cur.tin)}</div></div>
+        <div class="st-card out"><div class="k">Retirado</div><div class="v">${fmt(cur.tout)}</div></div>
+        <div class="st-card"><div class="k">Quedó</div><div class="v">${fmt(cur.tin - cur.tout)}</div></div>
+      </div>`;
+
+      if (dayList.length === 0) {
+        html += `<div class="st-empty">No hay ingresos registrados en este período.</div>`;
+        statsBody.innerHTML = html;
+        return;
+      }
+
+      // día más alto / más bajo (solo días con ingresos; si empatan, el primero)
+      const sorted = dayList.slice().sort((a, b) => a.date - b.date);
+      let hi = sorted[0], lo = sorted[0];
+      sorted.forEach(d => { if (d.in > hi.in) hi = d; if (d.in < lo.in) lo = d; });
+      const fechaLarga = (d) => cap(d.toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' }));
+
+      // días transcurridos del período (hasta hoy si todavía está en curso)
+      const today = startOfDay(now);
+      const lastDay = today < pr.end ? today : pr.end;
+      const elapsed = Math.round((lastDay - pr.start) / 86400000) + 1;
+      const sinIngresos = Math.max(0, elapsed - dayList.length);
+      const promedio = cur.tin / dayList.length;
+
+      let rows = '';
+      rows += `<div class="st-row"><div class="t">🔼 Día más alto<small>${fechaLarga(hi.date)}</small></div><div class="a up">${fmt(hi.in)}</div></div>`;
+      if (dayList.length > 1) {
+        rows += `<div class="st-row"><div class="t">🔽 Día más bajo<small>${fechaLarga(lo.date)}</small></div><div class="a down">${fmt(lo.in)}</div></div>`;
+      } else {
+        rows += `<div class="st-row"><div class="t">🔽 Día más bajo<small>Solo hubo ingresos un día</small></div><div class="a">—</div></div>`;
+      }
+      rows += `<div class="st-row"><div class="t">📈 Promedio por día con ingresos<small>${dayList.length} ${dayList.length === 1 ? 'día' : 'días'} con ingresos</small></div><div class="a">${fmt(promedio)}</div></div>`;
+      rows += `<div class="st-row"><div class="t">💤 Días sin ingresos<small>de ${elapsed} ${elapsed === 1 ? 'día transcurrido' : 'días transcurridos'}</small></div><div class="a">${sinIngresos}</div></div>`;
+
+      // mejor día de la semana (suma de ingresos por día de la semana)
+      if (type !== 'week') {
+        const wd = [0, 0, 0, 0, 0, 0, 0];
+        dayList.forEach(d => { wd[(d.date.getDay() + 6) % 7] += d.in; });
+        let bi = 0; wd.forEach((v, i) => { if (v > wd[bi]) bi = i; });
+        rows += `<div class="st-row"><div class="t">⭐ Mejor día de la semana<small>${DIAS[bi]} (suma de ingresos)</small></div><div class="a up">${fmt(wd[bi])}</div></div>`;
+      }
+
+      // comparación con el período anterior
+      if (prev.tin > 0) {
+        const pct = ((cur.tin - prev.tin) / prev.tin) * 100;
+        const up = pct >= 0;
+        rows += `<div class="st-row"><div class="t">↔️ Frente al período anterior<small>Antes: ${fmt(prev.tin)}</small></div><div class="a ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(pct).toFixed(1)}%</div></div>`;
+      }
+      html += `<div class="st-list">${rows}</div>`;
+
+      // gráfico de barras: por día (por mes si es el año)
+      let bars = [];
+      if (type === 'year') {
+        for (let mo = 0; mo < 12; mo++) {
+          const v = Object.values(cur.days).filter(d => d.date.getMonth() === mo).reduce((a, d) => a + d.in, 0);
+          bars.push({ label: MESES[mo].slice(0, 1).toUpperCase(), title: cap(MESES[mo]), value: v });
+        }
+        html += `<div class="st-title">Ingresos por mes</div>`;
+      } else {
+        for (let d = new Date(pr.start); d <= pr.end; d = addDays(d, 1)) {
+          const k = dayKey(d);
+          const v = cur.days[k] ? cur.days[k].in : 0;
+          bars.push({ label: type === 'week' ? DIAS[(d.getDay() + 6) % 7].slice(0, 3) : String(d.getDate()), title: fechaLarga(d), value: v });
+        }
+        html += `<div class="st-title">Ingresos por día</div>`;
+      }
+      const maxV = Math.max.apply(null, bars.map(b => b.value)) || 1;
+      const positives = bars.filter(b => b.value > 0).map(b => b.value);
+      const minPos = positives.length ? Math.min.apply(null, positives) : 0;
+      html += `<div class="st-chart">` + bars.map(b => {
+        const cls = b.value === maxV && b.value > 0 ? 'max' : (positives.length > 1 && b.value === minPos ? 'min' : '');
+        const h = b.value > 0 ? Math.max(4, (b.value / maxV) * 100) : 0;
+        return `<div class="st-bar ${cls}" title="${esc(b.title)}: ${fmt(b.value)}"><div class="b" style="height:${h}%${h === 0 ? ';border:none' : ''}"></div><div class="l">${esc(b.label)}</div></div>`;
+      }).join('') + `</div>`;
+      html += `<div class="st-legend"><span><i style="background:var(--ingreso)"></i>Más alto</span><span><i style="background:var(--retiro)"></i>Más bajo</span></div>`;
+
+      statsBody.innerHTML = html;
+    }
+
+    function setSeg(containerId, attr, value) {
+      document.querySelectorAll('#' + containerId + ' button').forEach(b => b.classList.toggle('on', b.dataset[attr] === value));
+    }
+    document.getElementById('openStats').addEventListener('click', () => {
+      statsState.offset = 0;
+      statsOpen = true;
+      statsOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderStats();
+    });
+    document.getElementById('statsClose').addEventListener('click', () => {
+      statsOpen = false;
+      statsOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+    document.querySelectorAll('#statsScope button').forEach(b => b.addEventListener('click', () => {
+      statsState.scope = b.dataset.scope; setSeg('statsScope', 'scope', statsState.scope); renderStats();
+    }));
+    document.querySelectorAll('#statsPeriod button').forEach(b => b.addEventListener('click', () => {
+      statsState.period = b.dataset.p; statsState.offset = 0; setSeg('statsPeriod', 'p', statsState.period); renderStats();
+    }));
+    document.getElementById('statsPrev').addEventListener('click', () => { statsState.offset -= 1; renderStats(); });
+    document.getElementById('statsNext').addEventListener('click', () => { if (statsState.offset < 0) { statsState.offset += 1; renderStats(); } });
 
     // ---- lista de cajas (en tiempo real) ----
     let cajasWatching = false, listenedId = null;
